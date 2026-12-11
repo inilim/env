@@ -135,11 +135,12 @@ final class Env
             }
         }
 
-        if ([] === $this->env->getValue()) {
+        if (!isset($this->env)) {
             $this->env = new SensitiveValue($data);
         } else {
             $this->env = new SensitiveValue(\array_merge($this->env->getValue(), $data));
         }
+
         return $this;
     }
 
